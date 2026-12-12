@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fetchBooks } from '../api'; 
 import profileImage from '../assets/profile.png'; 
 import searchIcon from '../assets/search.png'; 
-import Icon from 'react-native-vector-icons/FontAwesome';
+import { FontAwesome as Icon } from '@expo/vector-icons';
 
 const BookList = ({ route, navigation }) => {
   const { firstName, email } = route.params;

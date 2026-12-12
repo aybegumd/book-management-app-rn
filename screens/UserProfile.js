@@ -41,7 +41,7 @@ const UserProfile = () => {
         { text: "Yes", onPress: async () => {
             try {
               await signOut(auth);
-              navigation.navigate('Home'); 
+              navigation.popTo('Home'); 
             } catch (error) {
               Alert.alert('Error', error.message);
             }

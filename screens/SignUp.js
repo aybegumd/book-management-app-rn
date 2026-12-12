@@ -46,7 +46,7 @@ const SignUp = ({ navigation }) => {
       setPassword('');
       setConfirmPassword('');
       
-      navigation.navigate('Home'); 
+      navigation.popTo('Home'); 
     } catch (error) {
       console.error('Registration error:', error);
       Alert.alert('Registration failed', error.message);
@@ -143,7 +143,7 @@ const SignUp = ({ navigation }) => {
           {/* Zaten bir hesabınız var mı? */}
           <View style={styles.loginContainer}>
             <Text style={styles.loginText}>Already have an account?</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('Home')} style={styles.loginButton}>
+            <TouchableOpacity onPress={() => navigation.popTo('Home')} style={styles.loginButton}>
               <Text style={styles.loginButtonText}>Log In</Text>
             </TouchableOpacity>
           </View>

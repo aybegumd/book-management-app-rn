@@ -26,7 +26,7 @@ const AddBook = ({ navigation }) => {
 
         try {
             await addBook(book);
-            navigation.navigate('AdminPage'); 
+            navigation.popTo('AdminPage'); 
         } catch (error) {
             console.error("Error adding the book:", error.message);
             alert("An error occurred while adding the book.");
@@ -42,7 +42,7 @@ const AddBook = ({ navigation }) => {
         }
 
         let result = await ImagePicker.launchImageLibraryAsync({
-            mediaTypes: ImagePicker.MediaTypeOptions.Images,  
+            mediaTypes: ['images'],  
             allowsEditing: true,
             aspect: [1, 1],  
             quality: 1,  
