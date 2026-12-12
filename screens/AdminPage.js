@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, ActivityIndicator, StyleSheet, TouchableOpacity, TextInput, ScrollView, Image, Alert } from 'react-native';
-import { fetchBooks } from '../api';
-import axios from 'axios'; 
+import { fetchBooks, updateBookAvailability, deleteBookById } from '../api';
 import searchIcon from '../assets/search.png';
 
 
@@ -52,9 +51,7 @@ const AdminPage = ({ navigation }) => {
     const newAvailability = !currentAvailability;
 
     try {
-      await axios.patch(`http://192.168.1.52:8080/api/books/${bookId}/availability`, {
-        available: newAvailability,
-      });
+      await updateBookAvailability(bookId, newAvailability);
        
       const updatedBooks = books.map(book => 
         book.id === bookId ? { ...book, available: newAvailability } : book
@@ -67,7 +64,7 @@ const AdminPage = ({ navigation }) => {
 
   const deleteBook = async (bookId) => {
     try {
-      await axios.delete(`http://192.168.1.52:8080/api/books/${bookId}`);
+      await deleteBookById(bookId);
       const updatedBooks = books.filter(book => book.id !== bookId);
       setBooks(updatedBooks);
       Alert.alert("Success", "The book was deleted successfully.");

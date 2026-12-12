@@ -23,5 +23,17 @@ Admin users can log in using a special password to perform management tasks such
     <img src="./assets/screenshots/AddBook.PNG" alt="Add Book Page" width="45%">
 </p>
 
+## Setup
 
+1. Start the [backend](https://github.com/aybegumd/book-management-app-backend) (port 8080).
+2. Install the dependencies and create your local config:
 
+   ```bash
+   npm install
+   cp .env.example .env
+   ```
+
+3. Set `EXPO_PUBLIC_API_URL` in `.env` to the address of the machine running the backend.
+   On a physical phone, use that machine's local network IP instead of `localhost`
+   (on macOS: `ipconfig getifaddr en0`). On the Android emulator, use `http://10.0.2.2:8080`.
+4. Run `npx expo start`. After changing `.env`, restart with `npx expo start --clear`.
